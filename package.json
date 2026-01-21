@@ -1,0 +1,74 @@
+{
+    "name": "vsfiletree",
+    "displayName": "VS File Tree",
+    "description": "Generate a file tree from any folder in your workspace",
+    "version": "0.0.1",
+    "publisher": "JensTech",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/JensTech/VSFileTree.git"
+    },
+    "engines": {
+        "vscode": "^1.108.1"
+    },
+    "activationEvents": [],
+    "categories": [
+        "Other"
+    ],
+    "main": "./dist/extension.js",
+    "scripts": {
+        "compile": "tsc -p ./ && node esbuild.js",
+        "watch": "npm-run-all -p watch:*",
+        "watch:esbuild": "node esbuild.js --watch",
+        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+        "package": "pnpm run compile -- --production",
+        "check-types": "tsc --noEmit",
+        "lint": "eslint src",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3",
+        "@types/node": "22.x",
+        "@types/vscode": "^1.108.1",
+        "eslint": "^9.39.2",
+        "esbuild": "^0.27.2",
+        "npm-run-all": "^4.1.5",
+        "@vscode/test-cli": "^0.0.12",
+        "@vscode/test-electron": "^2.5.2"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "filetree.generate",
+                "title": "Generate File Tree"
+            }
+        ],
+        "menus": {
+            "explorer/context": [
+                {
+                    "command": "filetree.generate",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "VS Code Filetree",
+            "properties": {
+                "filetree.ignore": {
+                    "type": "array",
+                    "default": [".git", "node_modules"],
+                    "description": "Directories to ignore when generating the file tree",
+                    "scope": "resource",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "filetree.showLines": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show ├── and └── lines in the tree"
+                }
+            }
+        }
+    }
+}
